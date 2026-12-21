@@ -1,0 +1,8 @@
+# CLion files, only used on my computer
+.idea/
+cmake-build-*/
+CMakeLists.txt
+
+# Compiled program and object files
+hsh
+*.o
