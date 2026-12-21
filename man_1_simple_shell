@@ -1,0 +1,13 @@
+.TH HSH 1 "December 2026" "0.1" "Simple Shell Manual"
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B hsh
+is a simple UNIX command interpreter written in C.
+It reads commands from the standard input and runs them.
+.SH SEE ALSO
+.BR sh (1)
+.SH AUTHORS
+Hassan Alhassan, Sharaa Abdullah
