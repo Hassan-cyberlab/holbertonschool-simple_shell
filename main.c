@@ -10,7 +10,7 @@
 int main(int argc, char **argv)
 {
 	char *line = NULL, *cmd;
-	size_t len = 0;
+	size_t len = 0, cmd_len;
 	ssize_t nread;
 
 	(void)argc;
@@ -35,9 +35,9 @@ int main(int argc, char **argv)
 		while (*cmd == ' ' || *cmd == '\t')
 			cmd++;
 
-		len = strlen(cmd);
-		while (len > 0 && (cmd[len - 1] == ' ' || cmd[len - 1] == '\t'))
-			cmd[--len] = '\0';
+		cmd_len = strlen(cmd);
+		while (cmd_len > 0 && (cmd[cmd_len - 1] == ' ' || cmd[cmd_len - 1] == '\t'))
+			cmd[--cmd_len] = '\0';
 
 		if (cmd[0] == '\0')
 			continue;
