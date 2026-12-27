@@ -9,7 +9,7 @@
  */
 int main(int argc, char **argv)
 {
-	char *line = NULL;
+	char *line = NULL, *cmd;
 	size_t len = 0;
 	ssize_t nread;
 
@@ -31,10 +31,18 @@ int main(int argc, char **argv)
 		if (nread > 0 && line[nread - 1] == '\n')
 			line[nread - 1] = '\0';
 
-		if (line[0] == '\0')
+		cmd = line;
+		while (*cmd == ' ' || *cmd == '\t')
+			cmd++;
+
+		len = strlen(cmd);
+		while (len > 0 && (cmd[len - 1] == ' ' || cmd[len - 1] == '\t'))
+			cmd[--len] = '\0';
+
+		if (cmd[0] == '\0')
 			continue;
 
-		execute_command(line, argv[0]);
+		execute_command(cmd, argv[0]);
 	}
 
 	free(line);
