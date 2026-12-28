@@ -1,4 +1,4 @@
-.TH HSH 1 "December 2026" "0.1" "Simple Shell Manual"
+.TH HSH 1 "December 2026" "1.0" "Simple Shell Manual"
 .SH NAME
 hsh \- simple UNIX command interpreter
 .SH SYNOPSIS
@@ -7,6 +7,40 @@ hsh \- simple UNIX command interpreter
 .B hsh
 is a simple UNIX command interpreter written in C.
 It reads commands from the standard input and runs them.
+.PP
+In interactive mode, it shows a prompt and waits for a command.
+The prompt is shown again after each command.
+.PP
+In non-interactive mode, it reads the commands from a pipe or a file
+and does not show a prompt.
+.PP
+A command can be a full path, like
+.BR /bin/ls ,
+or a name, like
+.BR ls .
+Names are searched in the directories of the
+.B PATH
+variable.
+.SH BUILT-IN COMMANDS
+.TP
+.B exit
+Exits the shell.
+.TP
+.B env
+Prints the current environment.
+.SH EXIT STATUS
+The exit status of the last command.
+It is 127 if the command is not found, and 126 if it cannot be run.
+.SH EXAMPLES
+.nf
+$ ./hsh
+#cisfun$ echo Hello
+Hello
+#cisfun$ exit
+
+$ echo "echo Hello" | ./hsh
+Hello
+.fi
 .SH SEE ALSO
 .BR sh (1)
 .SH AUTHORS
