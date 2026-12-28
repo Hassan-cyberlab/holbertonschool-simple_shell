@@ -1,17 +1,37 @@
 #include "shell.h"
 
 /**
- * main - Entry point for Simple shell 0.1
+ * trim_line - Removes spaces, tabs and the new line around a command
+ * @line: The line to trim
+ *
+ * Return: Pointer to the start of the command
+ */
+char *trim_line(char *line)
+{
+	size_t length;
+
+	while (*line == ' ' || *line == '\t')
+		line++;
+
+	length = strlen(line);
+	while (length > 0 && strchr(" \t\n", line[length - 1]) != NULL)
+		line[--length] = '\0';
+
+	return (line);
+}
+
+/**
+ * main - Entry point for the simple shell
  * @argc: Argument count
  * @argv: Argument vector
  *
- * Return: 0 on success
+ * Return: Exit status of the last command
  */
 int main(int argc, char **argv)
 {
 	char *line = NULL, *cmd;
-	size_t len = 0, cmd_len;
-	ssize_t nread;
+	size_t len = 0;
+	int line_count = 0, status = 0;
 
 	(void)argc;
 
@@ -20,31 +40,21 @@ int main(int argc, char **argv)
 		if (isatty(STDIN_FILENO))
 			write(STDOUT_FILENO, "#cisfun$ ", 9);
 
-		nread = getline(&line, &len, stdin);
-		if (nread == -1)
+		if (getline(&line, &len, stdin) == -1)
 		{
 			if (isatty(STDIN_FILENO))
 				write(STDOUT_FILENO, "\n", 1);
 			break;
 		}
+		line_count++;
 
-		if (nread > 0 && line[nread - 1] == '\n')
-			line[nread - 1] = '\0';
-
-		cmd = line;
-		while (*cmd == ' ' || *cmd == '\t')
-			cmd++;
-
-		cmd_len = strlen(cmd);
-		while (cmd_len > 0 && (cmd[cmd_len - 1] == ' ' || cmd[cmd_len - 1] == '\t'))
-			cmd[--cmd_len] = '\0';
-
+		cmd = trim_line(line);
 		if (cmd[0] == '\0')
 			continue;
 
-		execute_command(cmd, argv[0]);
+		status = execute_command(cmd, argv[0], line_count);
 	}
 
 	free(line);
-	return (0);
+	return (status);
 }

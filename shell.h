@@ -11,6 +11,11 @@
 
 extern char **environ;
 
-void execute_command(char *cmd, char *prog_name);
+char *trim_line(char *line);
+int execute_command(char *cmd, char *prog_name, int line_count);
+int run_program(char *full_path, char **args, char *prog_name, int line_count);
+char *get_path_value(void);
+char *search_directories(char *directories, char *command);
+char *find_command(char *command);
 
 #endif /* SHELL_H */
