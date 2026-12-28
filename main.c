@@ -55,6 +55,13 @@ int main(int argc, char **argv)
 		if (strcmp(cmd, "exit") == 0)
 			break;
 
+		if (strcmp(cmd, "env") == 0)
+		{
+			print_environment();
+			status = 0;
+			continue;
+		}
+
 		status = execute_command(cmd, argv[0], line_count);
 	}
 

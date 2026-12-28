@@ -12,6 +12,7 @@
 extern char **environ;
 
 char *trim_line(char *line);
+void print_environment(void);
 int execute_command(char *cmd, char *prog_name, int line_count);
 int run_program(char *full_path, char **args, char *prog_name, int line_count);
 char *get_path_value(void);
