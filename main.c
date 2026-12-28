@@ -52,6 +52,9 @@ int main(int argc, char **argv)
 		if (cmd[0] == '\0')
 			continue;
 
+		if (strcmp(cmd, "exit") == 0)
+			break;
+
 		status = execute_command(cmd, argv[0], line_count);
 	}
 
